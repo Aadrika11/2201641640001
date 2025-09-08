@@ -1,0 +1,25 @@
+// src/apiDemo.js
+import React from 'react';
+import logToServer from '../../Logging Middleware/logger'; // Adjust the path if needed
+
+function ApiDemo() {
+  const handleClick = async () => {
+    try {
+      // Simulate API error for demonstration
+      throw new Error("Fake API failure for logging demo.");
+    } catch (err) {
+      // Log the error to server
+      logToServer('frontend', 'error', 'api', 'Failed to fetch user data: ' + err.message);
+      alert('Error occurred; check console for log status.');
+    }
+  };
+
+  return (
+    <div>
+      <h2>API + Logger Demo</h2>
+      <button onClick={handleClick}>Simulate API Error & Log</button>
+    </div>
+  );
+}
+
+export default ApiDemo;
